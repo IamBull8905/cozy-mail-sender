@@ -1,7 +1,9 @@
 {
   "dependencies": {
+    "@azure/msal-node": "^7.2.5",
     "express": "^5.3.0",
     "nodemailer": "^10.6.8",
+    "prompt-sync": "^4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-email": "6.11.21"
