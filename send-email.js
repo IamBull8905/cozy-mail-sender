@@ -2,6 +2,8 @@ const msal = require("@azure/msal-node");
 const nodemailer = require("nodemailer");
 const prompt = require("prompt-sync")({ sigint: true });
 const { name } = require("nodemailer/lib/package-info.js");
+const emailRegex =
+  /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 process.loadEnvFile();
 
 //sets up access tokens for my public client application (pca)
@@ -63,9 +65,10 @@ async function sendEmail(transporter, mailDestination) {
         address: process.env.USER_EMAIL,
       },
       to: mailDestination,
-      subject: "Cozy testing!",
-      text: "This test email is letting you know your cozy package has been shipped (not really but the email was sent programmatically)!",
-      html: "<p>This test email is letting you know your cozy package has been shipped (not really but the email was sent programmatically)!</p>",
+      subject: "Cozy Christmas!",
+      text: "Cozy mail wishes you a Merry Christmas! (this email was sent programmatically). Hit reply to send an email back to Cozy Mail!",
+      html: "<p>Cozy mail wishes you a Merry Christmas! (this email was sent programmatically). Hit reply to send an email back to Cozy Mail!</p>",
+      replyTo: process.env.USER_EMAIL,
     });
     console.log("Mail left the cozy facility:", mail.messageId);
   } catch (error) {
@@ -74,12 +77,22 @@ async function sendEmail(transporter, mailDestination) {
 }
 
 async function main() {
-  const mailDestination = prompt("Please enter the recipient's email address: "); //check for non-emails
+  const mailDestination = prompt(
+    "Please enter the recipient's email address: ",
+  );
+  if (!mailDestination || !emailRegex.test(mailDestination)) {
+    console.log(
+      "Cozy Mail has rejected your email address due to it being invalid/empty :C",
+    );
+    return;
+  }
   const accessToken = await getAccessToken();
   const transporter = await transporterConfig(accessToken);
   const transporterReady = await verifyTransporter(transporter);
-  let senderReady = prompt(`Are you ready for Cozy Mail to send your message to ${mailDestination}? (Y/N)`);
-  senderReady === "Y" ? senderReady = true : senderReady = false;
+  let senderReady = prompt(
+    `Are you ready for Cozy Mail to send your message to ${mailDestination}? (Y/N) `,
+  );
+  senderReady === "Y" ? (senderReady = true) : (senderReady = false);
 
   if (transporterReady && senderReady) {
     await sendEmail(transporter, mailDestination);
