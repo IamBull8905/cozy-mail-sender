@@ -1,7 +1,11 @@
+const React = require("react");
 const msal = require("@azure/msal-node");
 const nodemailer = require("nodemailer");
+const juice = require("juice");
+const fs = require("fs");
+const { render } = require("@react-email/render");
+const CozyMail = require("./emails/email.jsx");
 const prompt = require("prompt-sync")({ sigint: true });
-const { name } = require("nodemailer/lib/package-info.js");
 const emailRegex =
   /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 process.loadEnvFile();
@@ -57,17 +61,21 @@ async function verifyTransporter(transporter) {
 }
 
 //sending an email
-async function sendEmail(transporter, mailDestination) {
+async function sendEmail(transporter, recipient, mailDestination) {
   try {
+    const css = fs.readFileSync("./emails/styles.css", "utf8");
+    const element = React.createElement(CozyMail, { recipient });
+    const htmlString = await render(element);
+    const finalHtml = juice.default(`<style>${css}</style>${htmlString}`);
     const mail = await transporter.sendMail({
       from: {
         name: "Cozy Mail",
         address: process.env.USER_EMAIL,
       },
       to: mailDestination,
-      subject: "Cozy Christmas!",
-      text: "Cozy mail wishes you a Merry Christmas! (this email was sent programmatically). Hit reply to send an email back to Cozy Mail!",
-      html: "<p>Cozy mail wishes you a Merry Christmas! (this email was sent programmatically). Hit reply to send an email back to Cozy Mail!</p>",
+      subject: "Paragraphs 2026",
+      html: finalHtml,
+      text: "Uh oh! Error loading your message, please contact me for support!",
       replyTo: process.env.USER_EMAIL,
     });
     console.log("Mail left the cozy facility:", mail.messageId);
@@ -86,16 +94,27 @@ async function main() {
     );
     return;
   }
+  const recipient = {
+    name: "test",
+    intro: "",
+    paragraph: "",
+    palette: {
+      gradient: "",
+      personalFill: "",
+      personalStroke: "",
+    },
+    signoff: "",
+  };
   const accessToken = await getAccessToken();
   const transporter = await transporterConfig(accessToken);
   const transporterReady = await verifyTransporter(transporter);
   let senderReady = prompt(
     `Are you ready for Cozy Mail to send your message to ${mailDestination}? (Y/N) `,
-  );
+  ).toUpperCase();
   senderReady === "Y" ? (senderReady = true) : (senderReady = false);
 
   if (transporterReady && senderReady) {
-    await sendEmail(transporter, mailDestination);
+    await sendEmail(transporter, recipient, mailDestination);
   }
 }
 

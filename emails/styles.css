@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  background-image: url("../public/Paper.png");
+  background-repeat: repeat;
+  background-position: top left;
+}
+
+.container {
+  background-color: #b59f8c;
+  background: linear-gradient(
+    180deg,
+    #b59f8c,
+    #9e7655 25%,
+    #8c674c 40%,
+    #826552 53%,
+    #9e7e63 63%,
+    #c7a37e 85%,
+    #ede6da 100%
+  );
+  padding: 36px 16px;
+  max-width: 640px;
+  width: 640px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.header {
+  width: 100%;
+}
+
+.title {
+  font-family: "Raleway", "Arial", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: normal;
+  letter-spacing: 0.4px;
+  text-align: center;
+  color: #2b1d14;
+  text-decoration: underline;
+}
+
+.title-prose {
+  font-family: "Raleway", "Arial", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: normal;
+  letter-spacing: 0.4px;
+  text-align: center;
+  color: #4e3829;
+}
+
+.intro-paragraph {
+  border-top: 7px solid #826552D9;
+  border-left: 7px solid #826552D9;
+  border-right: 7px solid #826552D9;
+  border-bottom: none;
+}
+
+.main-paragraph {
+  border-top: 7px solid #8C674C;
+  border-left: 7px solid #8C674C;
+  border-right: 7px solid #8C674C;
+  border-bottom: none;
+}
+
+.intro-paragraph-text {
+  font-family: "Merriweather", "Georgia", "Times New Roman", serif;
+  font-size: 12px;
+  line-height: normal;
+  letter-spacing: 0.1px;
+  color: #2b1d14;
+}
+
+.main-paragraph-text {
+  font-family: "Merriweather", "Georgia", "Times New Roman", serif;
+  font-weight: 200;
+  font-size: 12px;
+  line-height: normal;
+  letter-spacing: 0.8px;
+  color: #ffdbc4;
+}
+
+.personalised-ending-text,
+.name {
+  font-family: "Raleway", "Arial", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: normal;
+  letter-spacing: 0.2px;
+  color: #EDE6DA;
+}
+
+.name {
+    text-align: right;
+}
+
+.reply-text {
+  font-family: "Raleway", "Arial", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: normal;
+  letter-spacing: 0.4px;
+  text-align: center;
+  color: #ffdbc4;
+  text-decoration: underline;
+}
+
+.footer {
+  padding: 36px 16px;
+  border-top: 1px solid #2b1d14;
+}
+
+.footer-text-container {
+  text-align: center;
+}
+
+.footer-text {
+  font-family: "Raleway", "Arial", sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  line-height: normal;
+  letter-spacing: 0.4px;
+  text-align: center;
+  color: #2b1d14;
+}
